@@ -7,31 +7,49 @@
 
 /* ========================================== VARIABLES ========================================== */
 :root {
-    --bg: #09090b;
-    --card-bg: #141417;
+    /* Shapeshifter ambient variables (driven by js/lib/shapeshifter.js) */
+    --ss-accent-hue: 152;
+    --ss-accent-chroma: 0.125;
+    --ss-bg-hue: 162;
+    --ss-bg-chroma: 0.010;
+    --ss-glow-x: 44%;
+    --ss-radius-scale: 1;
+    --ss-grid-alpha: 0;
+
+    --bg: oklch(0.09 var(--ss-bg-chroma) var(--ss-bg-hue));
+    --card-bg: oklch(0.148 calc(var(--ss-bg-chroma) * 1.2) var(--ss-bg-hue));
     --text: #f4f4f5;
-    --accent: #10b981; /* Terminal emerald green */
-    --muted: #71717a;
-    --border: #27272a;
+    --accent: oklch(calc(0.72 + (0.125 - var(--ss-accent-chroma)) * 0.42) var(--ss-accent-chroma) var(--ss-accent-hue));
+    --muted: #8b8b94;
+    --border: oklch(0.245 calc(var(--ss-bg-chroma) * 1.25) var(--ss-bg-hue));
 }
 
 html.light {
-    --bg: #f8fafc;
+    --bg: oklch(0.975 calc(var(--ss-bg-chroma) * 0.65) var(--ss-bg-hue));
     --card-bg: #ffffff;
     --text: #18181b;
-    --accent: #10b981;
+    --accent: oklch(calc(0.55 - (0.125 - var(--ss-accent-chroma)) * 0.62) var(--ss-accent-chroma) var(--ss-accent-hue));
     --muted: #52525b;
-    --border: #e4e4e7;
+    --border: oklch(0.9 calc(var(--ss-bg-chroma) * 1.1) var(--ss-bg-hue));
+}
+
+body {
+    background-image: radial-gradient(ellipse 70% 34% at var(--ss-glow-x) 0%,
+        oklch(0.72 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.07), transparent 70%);
+    background-attachment: fixed;
+}
+
+html.light body {
+    background-image: radial-gradient(ellipse 70% 34% at var(--ss-glow-x) 0%,
+        oklch(0.62 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.045), transparent 70%);
 }
 
 html.light .grid {
-    background-image: linear-gradient(to right, rgba(228, 228, 231, 0.5) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(228, 228, 231, 0.5) 1px, transparent 1px);
+    background-image: linear-gradient(to right, oklch(0.85 var(--ss-accent-chroma) var(--ss-accent-hue) / calc(0.22 + var(--ss-grid-alpha))) 1px, transparent 1px),
+                      linear-gradient(to bottom, oklch(0.85 var(--ss-accent-chroma) var(--ss-accent-hue) / calc(0.22 + var(--ss-grid-alpha))) 1px, transparent 1px);
 }
 
-html.light .cursor-glow {
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.06), transparent 65%);
-}
+/* cursor-glow background is defined with the element below (shapeshifter-aware) */
 
 html.light header {
     background: rgba(248, 250, 252, 0.8);
@@ -63,8 +81,8 @@ body {
     position: fixed;
     inset: 0;
     z-index: -2;
-    background-image: linear-gradient(to right, rgba(39, 39, 42, 0.2) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(39, 39, 42, 0.2) 1px, transparent 1px);
+    background-image: linear-gradient(to right, oklch(0.45 var(--ss-accent-chroma) var(--ss-accent-hue) / calc(0.12 + var(--ss-grid-alpha))) 1px, transparent 1px),
+                      linear-gradient(to bottom, oklch(0.45 var(--ss-accent-chroma) var(--ss-accent-hue) / calc(0.12 + var(--ss-grid-alpha))) 1px, transparent 1px);
     background-size: 40px 40px;
     -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 40%, transparent 85%);
             mask-image: radial-gradient(ellipse at 50% 0%, black 40%, transparent 85%);
@@ -79,10 +97,20 @@ body {
     height: 480px;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 65%);
+    background: radial-gradient(circle, oklch(0.72 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.12), transparent 65%);
     transform: translate(-50%, -50%);
     pointer-events: none;
     will-change: transform;
+}
+
+html.light .cursor-glow {
+    background: radial-gradient(circle, oklch(0.62 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.06), transparent 65%);
+}
+
+@media (pointer: coarse) {
+    .cursor-glow {
+        display: none;
+    }
 }
 
 /* ========================================== NAVIGATION ========================================== */
@@ -170,6 +198,42 @@ html.light .theme-toggle .icon-moon {
     background: rgba(16, 185, 129, 0.06);
 }
 
+.menu-toggle {
+    display: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.menu-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.menu-toggle .icon-close {
+    display: none;
+}
+
+.menu-toggle.open .icon-menu {
+    display: none;
+}
+
+.menu-toggle.open .icon-close {
+    display: block;
+}
+
+.menu-toggle:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.06);
+}
+
 /* ========================================== HERO ========================================== */
 #hero {
     max-width: 1100px;
@@ -251,6 +315,7 @@ html.light .theme-toggle .icon-moon {
 .socials {
     display: flex;
     gap: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .socials a {
@@ -290,6 +355,15 @@ html.light .theme-toggle .icon-moon {
     color: var(--muted);
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    align-self: flex-start;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll:hover {
+    color: var(--accent);
+    transform: translateY(2px);
 }
 
 /* ========================================== SECTIONS & PROJECTS ========================================== */
@@ -458,8 +532,33 @@ main {
 
 /* ========================================== MOBILE RESPONSIVENESS ========================================== */
 @media (max-width: 768px) {
-    nav ul {
+    nav {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .menu-toggle {
+        display: grid;
+        margin-left: auto;
+    }
+
+    nav .nav-links {
         display: none;
+        width: 100%;
+        order: 4;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0 0.25rem;
+        border-top: 1px solid var(--border);
+    }
+
+    nav .nav-links.open {
+        display: flex;
+    }
+
+    nav .nav-links li a {
+        display: block;
+        padding: 0.75rem 0;
     }
 
     #hero {
@@ -652,6 +751,8 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .footer-copy {

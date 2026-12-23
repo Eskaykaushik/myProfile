@@ -68,6 +68,39 @@ if (themeToggle) {
 
 
 // ==========================================
+// MOBILE MENU
+// ==========================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("nav-links");
+
+if (menuToggle && navLinks) {
+
+    const setMenu = (open) => {
+        menuToggle.classList.toggle("open", open);
+        navLinks.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+
+    menuToggle.addEventListener("click", () => {
+        setMenu(!menuToggle.classList.contains("open"));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenu(false));
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+            setMenu(false);
+        }
+    });
+
+}
+
+
+// ==========================================
 // DOWNLOAD PDF
 // ==========================================
 
