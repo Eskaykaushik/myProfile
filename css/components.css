@@ -1,0 +1,651 @@
+/* ==========================================
+   REUSABLE COMPONENT PRIMITIVES
+   Uses design tokens from styles.css (:root / html.light)
+========================================== */
+
+.cmp-section {
+    max-width: 1100px;
+    margin: 6rem auto 0 auto;
+    padding: 0 2rem;
+}
+
+.cmp-intro {
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+}
+
+.cmp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.cmp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: calc(8px * var(--ss-radius-scale));
+    padding: 1.5rem;
+    transition: border-color 0.2s ease;
+}
+
+.cmp-card:hover {
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.cmp-card-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+}
+
+.cmp-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.cmp-muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.cmp-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.cmp-retry {
+    background: none;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: calc(4px * var(--ss-radius-scale));
+    padding: 0.35rem 0.75rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cmp-retry:hover {
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.cmp-lang {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.cmp-lang-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+.cmp-lang-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.cmp-lang-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+}
+
+.cmp-list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s ease;
+}
+
+.cmp-list-item:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.cmp-list-item:hover .cmp-list-title {
+    color: var(--accent);
+}
+
+.cmp-list-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.cmp-list-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.2s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.cmp-list-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.cmp-list-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+}
+
+.cmp-chip {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: calc(4px * var(--ss-radius-scale));
+    padding: 0.1rem 0.45rem;
+}
+
+@media (max-width: 900px) {
+    .cmp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   ARCHITECTURE LABORATORY
+========================================== */
+
+.lab {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.lab-stage {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.lab-diagram,
+.lab-details {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: calc(8px * var(--ss-radius-scale));
+    padding: 1.5rem;
+}
+
+.lab-diagram {
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg);
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-diagram-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--card-bg);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.lab-diagram-dots {
+    display: inline-flex;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.lab-diagram-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+}
+
+.lab-diagram-dots i:first-child {
+    background: rgba(16, 185, 129, 0.75);
+}
+
+.lab-diagram-title {
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lab-diagram-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.lab-diagram-status {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 340px;
+    color: var(--muted);
+    transition: color 0.2s ease;
+}
+
+.lab-diagram-actions:has(.diagram-clear:not([hidden])) .lab-diagram-status,
+.lab-diagram.is-tracing .lab-diagram-status {
+    color: var(--text);
+}
+
+.diagram-btn,
+.diagram-clear {
+    font-family: inherit;
+    font-size: 0.72rem;
+    letter-spacing: inherit;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: calc(4px * var(--ss-radius-scale));
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.diagram-clear {
+    color: var(--accent);
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.diagram-btn:hover,
+.diagram-clear:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.diagram-btn[hidden],
+.diagram-clear[hidden],
+.diagram-inspector[hidden] {
+    display: none;
+}
+
+.lab-diagram-canvas {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-x: auto;
+    display: grid;
+    place-items: center;
+    background-image: radial-gradient(var(--border) 0.8px, transparent 0.8px);
+    background-size: 20px 20px;
+    background-position: center;
+}
+
+.lab-diagram-canvas svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.diagram-inspector {
+    border-top: 1px solid var(--border);
+    background: var(--card-bg);
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+}
+
+.diagram-inspector-title {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.diagram-inspector-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    line-height: 1.5;
+}
+
+.diagram-inspector-tag {
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+    min-width: 2.2rem;
+}
+
+.diagram-inspector-items {
+    color: var(--text);
+    opacity: 0.85;
+}
+
+.lab-summary {
+    font-size: 0.98rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+}
+
+.lab-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.lab-note h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.lab-note p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+    .lab-stage {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .lab-diagram-status {
+        max-width: 100%;
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .lab-diagram-actions {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .diagram-modal-head {
+        padding: 0.85rem 1rem;
+    }
+
+    .diagram-modal-tools {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ARCHITECTURE LABORATORY (PROJECT SELECTOR)
+========================================== */
+
+.lab-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.lab-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lab-select {
+    background: var(--card-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: calc(6px * var(--ss-radius-scale));
+    padding: 0.6rem 2.2rem 0.6rem 1rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    transition: border-color 0.2s ease;
+}
+
+.lab-select:hover,
+.lab-select:focus-visible {
+    border-color: var(--accent);
+}
+
+.lab-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+}
+
+.lab-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.82rem;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.lab-link:hover {
+    border-bottom-color: var(--accent);
+}
+
+/* ==========================================
+   SHAPESHIFTER MOOD CHIP
+========================================== */
+
+.mood-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: calc(999px * var(--ss-radius-scale));
+    padding: 0.3rem 0.7rem;
+    color: var(--muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.mood-chip:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(16, 185, 129, 0.06);
+}
+
+.mood-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+/* ==========================================
+   DIAGRAM MAXIMIZE / LIGHTBOX
+========================================== */
+
+.diagram-maximize {
+    letter-spacing: 0.04em;
+}
+
+.diagram-modal-open {
+    overflow: hidden;
+}
+
+.diagram-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    padding: clamp(0.75rem, 3vw, 2.5rem);
+    display: grid;
+    place-items: center;
+    background: rgba(4, 4, 6, 0.76);
+    backdrop-filter: blur(10px);
+    animation: diagram-modal-in 0.2s ease;
+}
+
+@keyframes diagram-modal-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.diagram-modal-shell {
+    width: min(1500px, 100%);
+    height: min(92vh, 100%);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: calc(12px * var(--ss-radius-scale));
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+.diagram-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.35rem;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.diagram-modal-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.diagram-modal-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.diagram-modal-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.diagram-modal-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.diagram-modal.is-tracing .lab-diagram-status,
+.diagram-modal-tools:has(.diagram-clear:not([hidden])) .lab-diagram-status {
+    color: var(--text);
+}
+
+.diagram-modal-close {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: calc(6px * var(--ss-radius-scale));
+    color: var(--muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.diagram-modal-close:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.diagram-modal-canvas {
+    flex: 1;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .diagram-modal {
+        animation: none;
+    }
+}
+
+/* ==========================================
+   LAB COMPOSITE SECTION
+========================================== */
+
+.lab-block {
+    margin-top: 0.5rem;
+}
+
+.lab-block + .lab-block {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.lab-block-head {
+    margin-bottom: 1.25rem;
+}
+
+.lab-block-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+
+.lab-block-sub {
+    font-size: 0.9rem;
+}
