@@ -49,13 +49,7 @@ html.light .grid {
                       linear-gradient(to bottom, oklch(0.85 var(--ss-accent-chroma) var(--ss-accent-hue) / calc(0.22 + var(--ss-grid-alpha))) 1px, transparent 1px);
 }
 
-.cursor-glow {
-    background: radial-gradient(circle, oklch(0.72 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.12), transparent 65%);
-}
-
-html.light .cursor-glow {
-    background: radial-gradient(circle, oklch(0.62 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.06), transparent 65%);
-}
+/* cursor-glow background is defined with the element below (shapeshifter-aware) */
 
 html.light header {
     background: rgba(248, 250, 252, 0.8);
@@ -103,10 +97,14 @@ body {
     height: 480px;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 65%);
+    background: radial-gradient(circle, oklch(0.72 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.12), transparent 65%);
     transform: translate(-50%, -50%);
     pointer-events: none;
     will-change: transform;
+}
+
+html.light .cursor-glow {
+    background: radial-gradient(circle, oklch(0.62 var(--ss-accent-chroma) var(--ss-accent-hue) / 0.06), transparent 65%);
 }
 
 @media (pointer: coarse) {

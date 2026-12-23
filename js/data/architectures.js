@@ -18,11 +18,11 @@ export const projectArchitectures = [
   end
   subgraph Core["Core Runtime"]
     API --> Router["build_chat_router"]
-    Router --> Sessions[("TTL Session Store")]
+    Router --> Sessions["In-Memory Session Store (TTL)"]
     Router --> Services["services.py"]
     Services --> Cache[("LRU Cache · 300s")]
     Services -->|"model per endpoint"| Groq["Groq Models"]
-    Services -->|"tool_calls loop"| Tools["Tools · Email via Resend"]
+    Services -->|"tool_calls loop"| Tools["Tool Calls / Integrations"]
     Router -->|"stream=1"| SSE["SSE Delta Stream"]
   end
   Router -.->|"resilience copy"| Edge["Supabase Edge Function"]`,
@@ -67,7 +67,7 @@ export const projectArchitectures = [
     id: "docnest",
     title: "DocNest",
     category: "Content Platform",
-    stack: ["Vanilla JS", "Markdown", "Cloudflare Workers", "No Build Step"],
+    stack: ["Vanilla JS", "Markdown", "Static Hosting", "No Build Step"],
     link: "https://github.com/Eskaykaushik/DocNest",
     summary:
       "Markdown-first learning platform for AI topics — JSON content indexes, a shared reader pipeline, command-palette search, interactive widgets, and progress tracking.",

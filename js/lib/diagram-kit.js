@@ -85,13 +85,13 @@ function ensureDiagramFx() {
     <defs>
       <filter id="diagram-path-glow" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur" />
-        <feFlood style="flood-color: var(--accent); flood-opacity: 0.85" result="glowColor" />
+        <feFlood flood-color="#10b981" flood-opacity="0.85" result="glowColor" />
         <feComposite in="glowColor" in2="blur" operator="in" result="glow" />
         <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
       </filter>
       <marker id="diagram-lit-arrow" viewBox="0 0 10 10" refX="9" refY="5"
               markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 z" style="fill: var(--accent)" />
+        <path d="M0 0 L10 5 L0 10 z" fill="#10b981" />
       </marker>
     </defs>`;
   document.body.append(defs);
@@ -263,22 +263,24 @@ export function enhanceDiagram(svg, { statusEl, clearBtn, inspectorEl, onActivit
       }
       if (event.key === "Escape") clear();
     };
-    const onHover = () => {
+    const onHover = (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
       if (!active) setStatus(`${nodeLabel(group, key)} · click to trace`);
     };
-    const onLeave = () => {
+    const onLeave = (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
       if (!active) setStatus(defaultStatus);
     };
 
     group.addEventListener("click", onClick);
     group.addEventListener("keydown", onEnter);
-    group.addEventListener("mouseenter", onHover);
-    group.addEventListener("mouseleave", onLeave);
+    group.addEventListener("pointerenter", onHover);
+    group.addEventListener("pointerleave", onLeave);
     listeners.push(
       [group, "click", onClick],
       [group, "keydown", onEnter],
-      [group, "mouseenter", onHover],
-      [group, "mouseleave", onLeave]
+      [group, "pointerenter", onHover],
+      [group, "pointerleave", onLeave]
     );
   });
 

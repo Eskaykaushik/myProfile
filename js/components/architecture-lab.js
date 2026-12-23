@@ -176,6 +176,7 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
 
   maximizeBtn.addEventListener("click", () => {
     if (modal) return;
+    const directionAtOpen = direction;
     modal = openDiagramModal({
       title: current.title,
       subtitle: `${current.category} · system.architecture`,
@@ -184,11 +185,12 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
       onFlip: () => {
         direction = direction === "LR" ? "TD" : "LR";
         flipBtn.textContent = direction === "LR" ? "TD" : "LR";
+        flipBtn.title = `Switch to ${direction === "LR" ? "top-down" : "left-to-right"} layout`;
         return direction;
       },
       onClose: () => {
         modal = null;
-        renderInline();
+        if (direction !== directionAtOpen) renderInline();
       },
     });
   });
