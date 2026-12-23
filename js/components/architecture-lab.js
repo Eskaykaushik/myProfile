@@ -46,11 +46,11 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
     attrs: { title: "Switch to top-down layout", "aria-label": "Switch diagram layout to top-down" },
   });
   const maximizeBtn = el("button", {
-    className: "diagram-btn diagram-maximize",
+    className: "diagram-btn diagram-maximize diagram-btn-icon",
     type: "button",
-    text: "⤢ Maximize",
-    attrs: { title: "Open diagram fullscreen", "aria-label": "Maximize diagram" },
+    attrs: { title: "Maximize diagram", "aria-label": "Maximize diagram" },
   });
+  maximizeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
   const clearBtn = el("button", {
     className: "diagram-clear",
     type: "button",
