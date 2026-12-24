@@ -9,11 +9,6 @@
     padding: 0 2rem;
 }
 
-.cmp-intro {
-    max-width: 650px;
-    margin-bottom: 2.5rem;
-}
-
 .cmp-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -221,48 +216,12 @@
     color: var(--muted);
 }
 
-.lab-diagram-dots {
-    display: inline-flex;
-    gap: 0.35rem;
-    flex-shrink: 0;
-}
-
-.lab-diagram-dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--border);
-}
-
-.lab-diagram-dots i:first-child {
-    background: rgba(16, 185, 129, 0.75);
-}
-
-.lab-diagram-title {
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
 .lab-diagram-actions {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
     margin-left: auto;
     min-width: 0;
-}
-
-.lab-diagram-status {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 340px;
-    color: var(--muted);
-    transition: color 0.2s ease;
-}
-
-.lab-diagram-actions:has(.diagram-clear:not([hidden])) .lab-diagram-status,
-.lab-diagram.is-tracing .lab-diagram-status {
-    color: var(--text);
 }
 
 .diagram-btn,
@@ -389,12 +348,6 @@
 }
 
 @media (max-width: 768px) {
-    .lab-diagram-status {
-        max-width: 100%;
-        order: 3;
-        flex-basis: 100%;
-    }
-
     .lab-diagram-actions {
         margin-left: 0;
         width: 100%;
@@ -590,11 +543,6 @@
     letter-spacing: 0.08em;
 }
 
-.diagram-modal.is-tracing .lab-diagram-status,
-.diagram-modal-tools:has(.diagram-clear:not([hidden])) .lab-diagram-status {
-    color: var(--text);
-}
-
 .diagram-modal-close {
     width: 32px;
     height: 32px;
@@ -654,6 +602,3 @@
     margin-bottom: 0.45rem;
 }
 
-.lab-block-sub {
-    font-size: 0.9rem;
-}

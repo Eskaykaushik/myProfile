@@ -94,20 +94,11 @@ export function GitHubActivity({ username: user = "Eskaykaushik", limit = 100, e
   const content = embedded
     ? el("div", { className: "lab-block" },
         el("div", { className: "lab-block-head" },
-          el("p", { className: "lab-block-label", text: "Live Engineering Activity" }),
-          el("p", { className: "cmp-muted lab-block-sub", text: "Public repos, languages, and recent commits pulled from the GitHub API." })
+          el("p", { className: "lab-block-label", text: "Live Engineering Activity" })
         ),
         grid
       )
-    : (() => {
-        const shell = SectionShell({
-          label: "Live Engineering Activity",
-          command: `gh api users/${user} --live`,
-          intro: "Public repositories, languages and commits, pulled live from the GitHub API.",
-          children: [grid],
-        });
-        return shell;
-      })();
+    : SectionShell({ label: "Live Engineering Activity", children: [grid] });
 
   const load = async () => {
     const bodies = nodes.map((n) => n.querySelector(".cmp-card-body"));

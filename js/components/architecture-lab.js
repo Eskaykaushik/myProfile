@@ -38,7 +38,6 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
     select
   );
 
-  const statusEl = el("span", { className: "lab-diagram-status", text: "Click a node to trace connections" });
   const flipBtn = el("button", {
     className: "diagram-btn",
     type: "button",
@@ -67,9 +66,7 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
     el(
       "div",
       { className: "lab-diagram-bar" },
-      el("span", { className: "lab-diagram-dots", html: "<i></i><i></i><i></i>" }),
-      el("span", { className: "lab-diagram-title", text: "system.architecture" }),
-      el("div", { className: "lab-diagram-actions" }, statusEl, flipBtn, maximizeBtn, clearBtn)
+      el("div", { className: "lab-diagram-actions" }, flipBtn, maximizeBtn, clearBtn)
     ),
     canvas,
     inspectorEl
@@ -79,9 +76,8 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
   const body = el("div", { className: "lab" }, controls, el("div", { className: "lab-stage" }, diagram, details));
 
   const mountDiagram = (target, { onActivity } = {}) => {
-    const { canvas: host, statusEl: status, clearBtn: clear, inspectorEl: inspector } = target;
+    const { canvas: host, clearBtn: clear, inspectorEl: inspector } = target;
     host.replaceChildren(StateBlock({ message: "Rendering diagram…" }));
-    status.textContent = "Click a node to trace connections";
     clear.hidden = true;
     inspector.hidden = true;
 
@@ -114,7 +110,7 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
   const renderInline = () => {
     inlineCleanup();
     inlineCleanup = () => {};
-    mountDiagram({ canvas, statusEl, clearBtn, inspectorEl }).then((cleanup) => {
+    mountDiagram({ canvas, clearBtn, inspectorEl }).then((cleanup) => {
       inlineCleanup = cleanup;
     });
   };
@@ -179,7 +175,6 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
     const directionAtOpen = direction;
     modal = openDiagramModal({
       title: current.title,
-      subtitle: `${current.category} · system.architecture`,
       direction,
       onRender: (target) => mountDiagram(target),
       onFlip: () => {
@@ -210,17 +205,11 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
   if (embedded) {
     return el("div", { className: "lab-block" },
       el("div", { className: "lab-block-head" },
-        el("p", { className: "lab-block-label", text: "System Architectures" }),
-        el("p", { className: "cmp-muted lab-block-sub", text: "Choose a project, click nodes to trace glowing paths, flip layout, or maximize." })
+        el("p", { className: "lab-block-label", text: "System Architectures" })
       ),
       body
     );
   }
 
-  return SectionShell({
-    label: title,
-    command: "lab --projects",
-    intro: "Explore how my actual projects are built. Choose a solution, click any node to trace its glowing path, flip the layout, or maximize the view.",
-    children: [body],
-  });
+  return SectionShell({ label: title, children: [body] });
 }

@@ -6,7 +6,6 @@ import { el } from "./dom.js";
  */
 export function openDiagramModal({ title, subtitle, onRender, onFlip, direction = "LR", onClose } = {}) {
   const previousFocus = document.activeElement;
-  const statusEl = el("span", { className: "lab-diagram-status", text: "Click a node to trace connections" });
   const flipBtn = el("button", {
     className: "diagram-btn",
     type: "button",
@@ -41,10 +40,10 @@ export function openDiagramModal({ title, subtitle, onRender, onFlip, direction 
         el(
           "div",
           { className: "diagram-modal-titles" },
-          el("span", { className: "diagram-modal-eyebrow", text: subtitle || "system.architecture" }),
+          subtitle && el("span", { className: "diagram-modal-eyebrow", text: subtitle }),
           el("h2", { className: "diagram-modal-title", text: title })
         ),
-        el("div", { className: "diagram-modal-tools" }, statusEl, flipBtn, clearBtn, closeBtn)
+        el("div", { className: "diagram-modal-tools" }, flipBtn, clearBtn, closeBtn)
       ),
       canvas,
       inspectorEl
@@ -59,12 +58,10 @@ export function openDiagramModal({ title, subtitle, onRender, onFlip, direction 
     const token = ++renderToken;
     if (typeof cleanupRender === "function") cleanupRender();
     cleanupRender = () => {};
-    statusEl.textContent = "Click a node to trace connections";
     clearBtn.hidden = true;
     inspectorEl.hidden = true;
     const maybeCleanup = onRender({
       canvas,
-      statusEl,
       clearBtn,
       inspectorEl,
       onActivity: (info) => overlay.classList.toggle("is-tracing", Boolean(info)),

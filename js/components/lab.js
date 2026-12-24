@@ -16,8 +16,6 @@ export function Lab({ username = "Eskaykaushik" } = {}) {
 
   return SectionShell({
     label: "Lab",
-    command: "lab --open",
-    intro: "Live engineering signals and system blueprints from the things I build.",
     children: [activityMount, architectureMount],
   });
 }

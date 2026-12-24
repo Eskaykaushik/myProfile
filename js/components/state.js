@@ -1,12 +1,10 @@
 import { el } from "../lib/dom.js";
 
-export function SectionShell({ label, command, intro, children }) {
+export function SectionShell({ label, children }) {
   return el(
     "div",
     { className: "cmp-section" },
     el("p", { className: "section-label", text: label }),
-    command && el("div", { className: "terminal" }, el("span", { className: "prompt", text: "$" }), ` ${command}`),
-    intro && el("p", { className: "description cmp-intro", text: intro }),
     el("div", { className: "cmp-body" }, ...children)
   );
 }
