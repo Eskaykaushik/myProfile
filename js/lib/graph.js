@@ -3,12 +3,12 @@
  * Pure data/math only — no DOM access.
  */
 
-const WORLD = 1600;
+const WORLD = 1400;
 const CENTER = WORLD / 2;
-const HUB_RADIUS = 380;
+const HUB_RADIUS = 333;
 
 function estimateWidth(label, min, max) {
-  const w = Math.round(label.length * 6.4 + 44);
+  const w = Math.round(label.length * 9.8 + 20);
   return Math.max(min, Math.min(max, w));
 }
 
@@ -87,21 +87,21 @@ function layoutConcepts({ domains, conceptNodes, knowledgeEdges }) {
       const angle = theta - span / 2 + offset + ringIndex * arc;
       const cx = hx + Math.cos(angle) * radius;
       const cy = hy + Math.sin(angle) * radius;
-      const w = estimateWidth(item.label, 96, 186);
-      const h = 28;
+      const w = estimateWidth(item.label, 120, 300);
+      const h = 34;
       const node = makeNode(item, "concept", cx, cy, w, h, { maturity: item.maturity });
       nodes.set(item.id, node);
       membership.push({ from: domain.id, to: item.id, d: `M ${hx} ${hy} L ${cx} ${cy}` });
     };
 
     items.forEach((item, i) => {
-      if (i < innerCount) place(item, innerCount, i, 180, 110, 0);
-      else place(item, outerCount, i - innerCount, 290, 130, outerCount > 1 ? 130 / (outerCount - 1) / 2 : 0);
+      if (i < innerCount) place(item, innerCount, i, 158, 112, 0);
+      else place(item, outerCount, i - innerCount, 254, 132, outerCount > 1 ? 132 / (outerCount - 1) / 2 : 0);
     });
 
     spokes.push({
       id: domain.id,
-      d: arcPath(hx, hy, theta, 360, 70),
+      d: arcPath(hx, hy, theta, 315, 70),
     });
   });
 
@@ -141,9 +141,9 @@ function layoutConcepts({ domains, conceptNodes, knowledgeEdges }) {
 function relaxConceptNodes(nodes, hubs) {
   const list = [...nodes.values()];
   const anchors = new Map(list.map((n) => [n.id, { cx: n.cx, cy: n.cy }]));
-  const pad = 10;
+  const pad = 12;
 
-  for (let step = 0; step < 160; step += 1) {
+  for (let step = 0; step < 220; step += 1) {
     for (let i = 0; i < list.length; i += 1) {
       for (let j = i + 1; j < list.length; j += 1) {
         const a = list[i];
@@ -172,7 +172,7 @@ function relaxConceptNodes(nodes, hubs) {
         const dx = node.cx - hub.cx;
         const dy = node.cy - hub.cy;
         const dist = Math.hypot(dx, dy);
-        const minDist = node.w / 2 + 54;
+        const minDist = node.w / 2 + 62;
         if (dist < minDist && dist > 0) {
           node.cx = hub.cx + (dx / dist) * minDist;
           node.cy = hub.cy + (dy / dist) * minDist;
@@ -205,8 +205,9 @@ function layoutProjects({ conceptNodes, projectNodes, knowledgeEdges, projectLin
   const assigned = new Set();
 
   projectNodes.forEach((project, index) => {
-    const py = 240 + index * 280;
-    const projectNode = makeNode(project, "project", 260, py, 248, 46, { maturity: "Implemented" });
+    const py = 210 + index * 245;
+    const projectW = estimateWidth(project.label, 260, 320);
+    const projectNode = makeNode(project, "project", 228, py, projectW, 52, { maturity: "Implemented" });
     nodes.set(project.id, projectNode);
 
     const linked = projectLinks.filter((l) => l.to === project.id)
@@ -218,10 +219,10 @@ function layoutProjects({ conceptNodes, projectNodes, knowledgeEdges, projectLin
       assigned.add(concept.id);
       const col = i < 3 ? 0 : 1;
       const row = i % 3;
-      const cx = 760 + col * 300;
-      const cy = py - 80 + row * 80;
-      const w = estimateWidth(concept.label, 96, 186);
-      const node = makeNode(concept, "concept", cx, cy, w, 28, { maturity: concept.maturity });
+      const cx = 665 + col * 262;
+      const cy = py - 70 + row * 70;
+      const w = estimateWidth(concept.label, 120, 300);
+      const node = makeNode(concept, "concept", cx, cy, w, 34, { maturity: concept.maturity });
       nodes.set(concept.id, node);
       edges.push({ from: concept.id, to: project.id, relation: "applied in", d: curvePath(node, projectNode, 0.1) });
     });

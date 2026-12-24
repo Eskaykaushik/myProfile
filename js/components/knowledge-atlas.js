@@ -46,7 +46,6 @@ export function KnowledgeAtlas() {
   let mode = "concepts";
   let graph = layouts.concepts;
   let selectedId = null;
-  let hoveredId = null;
   let query = "";
   let activeDomain = null;
   let activePath = null;
@@ -258,9 +257,9 @@ export function KnowledgeAtlas() {
         role: "button",
         "aria-label": `${hub.label} domain · activate to collapse or expand`,
       },
-        svgEl("circle", { cx: hub.cx, cy: hub.cy, r: 34 }),
-        svgEl("text", { x: hub.cx, y: hub.cy + 4, className: "atlas-hub-code", "text-anchor": "middle", text: hub.code }),
-        svgEl("text", { x: hub.cx, y: hub.cy + 54, className: "atlas-hub-label", "text-anchor": "middle", text: hub.label })
+        svgEl("circle", { cx: hub.cx, cy: hub.cy, r: 40 }),
+        svgEl("text", { x: hub.cx, y: hub.cy + 5, className: "atlas-hub-code", "text-anchor": "middle", text: hub.code }),
+        svgEl("text", { x: hub.cx, y: hub.cy + 62, className: "atlas-hub-label", "text-anchor": "middle", text: hub.label })
       );
       const toggle = () => {
         if (collapsed.has(hub.id)) collapsed.delete(hub.id);
@@ -345,11 +344,11 @@ export function KnowledgeAtlas() {
       });
       g.append(svgEl("rect", { x: node.x, y: node.y, width: node.w, height: node.h, rx: node.kind === "project" ? 8 : 5 }));
       if (node.kind === "concept") {
-        g.append(svgEl("circle", { className: "atlas-dot", cx: node.x + 13, cy: node.cy, r: 3.5 }));
+        g.append(svgEl("circle", { className: "atlas-dot", cx: node.x + 14, cy: node.cy, r: 4.5 }));
       }
       g.append(svgEl("text", {
-        x: node.cx + (node.kind === "concept" ? 6 : 0),
-        y: node.cy + 3.5,
+        x: node.cx + (node.kind === "concept" ? 7 : 0),
+        y: node.cy + 5,
         className: "atlas-node-label",
         "text-anchor": "middle",
         text: node.label,
@@ -373,13 +372,11 @@ export function KnowledgeAtlas() {
       });
       g.addEventListener("pointerenter", (event) => {
         if (event.pointerType && event.pointerType !== "mouse") return;
-        hoveredId = id;
-        applyState();
+        g.classList.add("is-hovered");
       });
       g.addEventListener("pointerleave", (event) => {
         if (event.pointerType && event.pointerType !== "mouse") return;
-        if (hoveredId === id) hoveredId = null;
-        applyState();
+        g.classList.remove("is-hovered");
       });
     }
 
@@ -414,7 +411,6 @@ export function KnowledgeAtlas() {
         connectBtn.setAttribute("aria-pressed", "false");
         selectedId = null;
         inspector.hidden = true;
-        stage.classList.remove("has-selection");
         updateConnectStatus();
         applyState();
       } else {
@@ -437,7 +433,7 @@ export function KnowledgeAtlas() {
 
   const applyState = () => {
     if (!scene) return;
-    const focusId = selectedId || (!connectMode && !connectPath && !activePath ? hoveredId : null);
+    const focusId = selectedId;
     const neighbors = focusId ? graph.adjacency.get(focusId) || [] : [];
     const related = new Set(neighbors.map((n) => n.id));
     const pathSteps = connectPath || (activePath && mode === "concepts" ? activePath.steps : []);
@@ -465,7 +461,6 @@ export function KnowledgeAtlas() {
       g.classList.toggle("is-selected", isSelected);
       g.classList.toggle("is-related", isRelated || (isPath && !selectedId));
       g.classList.toggle("is-path", isPath && !query && !activeDomain);
-      g.classList.toggle("is-preview", Boolean(hoveredId) && !selectedId && isRelated);
     }
 
     for (const hubEl of scene.hubEls) {
@@ -481,8 +476,8 @@ export function KnowledgeAtlas() {
     for (const edge of scene.edgeEls) {
       const touches = focusId && (edge.from === focusId || edge.to === focusId);
       const pathEdge = pathPairs.has(`${edge.from}->${edge.to}`) && !query && !activeDomain;
-      const fromHidden = scene.nodeEls.get(edge.from)?.getAttribute("hidden") === "true";
-      const toHidden = scene.nodeEls.get(edge.to)?.getAttribute("hidden") === "true";
+      const fromHidden = scene.nodeEls.get(edge.from)?.hasAttribute("hidden");
+      const toHidden = scene.nodeEls.get(edge.to)?.hasAttribute("hidden");
       edge.el.classList.toggle("is-lit", Boolean(touches || pathEdge));
       edge.el.classList.toggle("is-path-edge", Boolean(pathEdge && !touches));
       edge.el.classList.toggle("is-dimmed", !touches && !pathEdge && (fromHidden || toHidden));
@@ -537,7 +532,7 @@ export function KnowledgeAtlas() {
       );
     }
     inspector.hidden = false;
-    stage.classList.add("has-selection");
+
   };
 
   const applyTransform = (animate = false) => {
@@ -556,8 +551,16 @@ export function KnowledgeAtlas() {
     pt.y = node.cy;
     const screen = pt.matrixTransform(vpCtm);
     const rect = svg.getBoundingClientRect();
-    tx += (rect.left + rect.width / 2 - screen.x) / (svgCtm.a * scale);
-    ty += (rect.top + rect.height / 2 - screen.y) / (svgCtm.d * scale);
+    const margin = 48;
+    let dx = 0;
+    let dy = 0;
+    if (screen.x < rect.left + margin) dx = rect.left + margin - screen.x;
+    else if (screen.x > rect.right - margin) dx = rect.right - margin - screen.x;
+    if (screen.y < rect.top + margin) dy = rect.top + margin - screen.y;
+    else if (screen.y > rect.bottom - margin) dy = rect.bottom - margin - screen.y;
+    if (!dx && !dy) return;
+    tx += dx / (svgCtm.a * scale);
+    ty += dy / (svgCtm.d * scale);
     applyTransform(true);
   };
 
@@ -574,7 +577,7 @@ export function KnowledgeAtlas() {
     selectedId = null;
     inspector.hidden = true;
     inspector.replaceChildren();
-    stage.classList.remove("has-selection");
+
     applyState();
   };
 
@@ -588,11 +591,13 @@ export function KnowledgeAtlas() {
   };
 
   const clientToSvg = (clientX, clientY) => {
-    const rect = svg.getBoundingClientRect();
-    return {
-      x: ((clientX - rect.left) / rect.width) * graph.width,
-      y: ((clientY - rect.top) / rect.height) * graph.height,
-    };
+    const inverse = scene?.viewport.getScreenCTM()?.inverse();
+    if (!inverse) return { x: graph.width / 2, y: graph.height / 2 };
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const local = pt.matrixTransform(inverse);
+    return { x: local.x, y: local.y };
   };
 
   zoomIn.addEventListener("click", () => zoomAt(scale * 1.25));
@@ -653,14 +658,13 @@ export function KnowledgeAtlas() {
     lensConcepts.setAttribute("aria-pressed", String(mode === "concepts"));
     lensProjects.setAttribute("aria-pressed", String(mode === "projects"));
     selectedId = null;
-    hoveredId = null;
     connectFrom = null;
     connectPath = null;
     connectNote = "";
     connectMode = false;
     connectBtn.setAttribute("aria-pressed", "false");
     inspector.hidden = true;
-    stage.classList.remove("has-selection");
+
     scale = 1;
     tx = 0;
     ty = 0;
