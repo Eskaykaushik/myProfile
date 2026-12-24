@@ -26,11 +26,6 @@ export const projectArchitectures = [
     Router -->|"stream=1"| SSE["SSE Delta Stream"]
   end
   Router -.->|"resilience copy"| Edge["Supabase Edge Function"]`,
-    notes: [
-      { title: "Model routing as configuration", text: "agents/__init__.py maps each endpoint (assistant, reason, fast, research, coder, teacher, electrosemi) to a dedicated Groq model and system prompt." },
-      { title: "Server-authoritative sessions", text: "Opt-in session_id loads conversation + ui_state from a 30-minute TTL, 1000-entry capped in-memory store so follow-ups resolve anaphora without Redis." },
-      { title: "Resilience by default", text: "Transient retries with backoff, a 300s LRU cache, streaming <think> stripping, and a Supabase Edge Function fallback for /api/maya." },
-    ],
   },
   {
     id: "pyantra",
@@ -57,11 +52,6 @@ export const projectArchitectures = [
     Executor --> Trace["Structured Event Trace"]
     Executor --> Providers["llm / MCP / A2A nodes"]
   end`,
-    notes: [
-      { title: "Fail at compile time", text: "Malformed graphs and type mismatches are caught before a run starts, instead of failing mid-execution." },
-      { title: "Safe concurrency", text: "Parallel nodes run on isolated state copies and merge through per-field Annotated reducers." },
-      { title: "Durable runs", text: "Per-node retry/backoff, timeouts, circuit breakers, and SQLite checkpoints let a run pause for a human and resume from the last snapshot." },
-    ],
   },
   {
     id: "docnest",
@@ -88,11 +78,6 @@ export const projectArchitectures = [
     Controller --> Progress[("progress.js / localStorage")]
     Controller --> API["Kaushix API / Teacher"]
   end`,
-    notes: [
-      { title: "One reader pipeline", text: "ContentPageController powers tutorials, papers, and future content types with URL resolution, TOC, related items, and reading-progress tracking." },
-      { title: "Progressive enhancement", text: "Pure static assets with no build step; optional JS modules register widgets and upgrade plain Markdown into interactive lessons." },
-      { title: "Client-side scale", text: "JSON indexes + URL-driven pagination render only one page of cards at a time, while Cmd/Ctrl+K and `/` open instant search." },
-    ],
   },
   {
     id: "contractkit",
@@ -116,11 +101,6 @@ export const projectArchitectures = [
     Parser --> Models["models.py / Clause & Contract"]
   end
   Client --> Summarizer["summarizer.py / Map-Reduce"]`,
-    notes: [
-      { title: "Provider abstraction", text: "A single client interface switches between OpenAI, Anthropic, Groq, Gemini, Ollama, and any OpenAI-compatible endpoint." },
-      { title: "Long-document strategy", text: "Chunked map-reduce summarization handles contracts beyond the context window; OCR fallback handles scanned PDFs." },
-      { title: "Typed + resilient", text: "JSON mode parses into Clause and Contract dataclasses, with retries on rate limits and optional response caching." },
-    ],
   },
   {
     id: "kalchakra",
@@ -146,11 +126,6 @@ export const projectArchitectures = [
     HUD --> TimeSlip["Time Slip · 0.45x for 2.8s"]
     Loop --> Eras["Noon / Monsoon / Dusk every 400m"]
   end`,
-    notes: [
-      { title: "Segment recycling", text: "Fixed 26m street chunks are recycled ahead of the chase camera with merged PBR geometry and procedural canvas textures to keep draw calls low." },
-      { title: "Readable obstacles", text: "Three lanes with distinct jump/slide/dodge affordances and contact shadows for fast visual parsing." },
-      { title: "Stateful feel", text: "Era transitions shift light, sky, rain, and puddles every 400m; collecting 8 chakras charges the slow-motion Time Slip." },
-    ],
   },
   {
     id: "myprofile",
@@ -176,10 +151,5 @@ export const projectArchitectures = [
     Lab --> Mermaid["Mermaid ESM / Lazy Import"]
     Primitives --> CSS["css/components.css Tokens"]
   end`,
-    notes: [
-      { title: "Declarative composition", text: "Any section can opt into a component with data-component plus data-* props; the registry mounts it without touching HTML script tags." },
-      { title: "Shared primitives", text: "SectionShell, Card, and StateBlock keep loading, error, and retry UI consistent across every feature." },
-      { title: "Lazy + cached", text: "Mermaid loads only when the lab renders; GitHub responses are cached in sessionStorage with timeouts and friendly rate-limit errors." },
-    ],
   },
 ];

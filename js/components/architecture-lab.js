@@ -137,18 +137,6 @@ export function ArchitectureLab({ title = "Architecture Laboratory", items = pro
         { className: "lab-stack" },
         ...item.stack.map((tech) => el("span", { className: "cmp-chip", text: tech }))
       ),
-      el(
-        "div",
-        { className: "lab-notes" },
-        ...item.notes.map((note) =>
-          el(
-            "div",
-            { className: "lab-note" },
-            el("h3", { text: note.title }),
-            el("p", { className: "cmp-muted", text: note.text })
-          )
-        )
-      ),
       item.link &&
         el("a", {
           className: "lab-link",
