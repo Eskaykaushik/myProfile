@@ -844,13 +844,6 @@
     pointer-events: none;
 }
 
-.atlas-hub-count {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9px;
-    fill: var(--muted);
-    pointer-events: none;
-}
-
 .atlas-edge {
     fill: none;
     stroke: var(--accent);
@@ -946,14 +939,6 @@
     pointer-events: none;
 }
 
-.atlas-step {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9px;
-    font-weight: 600;
-    fill: var(--accent);
-    pointer-events: none;
-}
-
 .atlas-node:hover rect,
 .atlas-node:focus-visible rect,
 .atlas-node.is-match rect,
@@ -1020,24 +1005,6 @@
     border-color: var(--accent);
 }
 
-.atlas-inspector-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-top: 0.6rem;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.7rem;
-    color: var(--muted);
-}
-
-.atlas-badge {
-    color: var(--accent);
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-    border-radius: 4px;
-    padding: 0.1rem 0.4rem;
-}
-
 .atlas-inspector-desc {
     margin-top: 0.9rem;
     font-size: 0.88rem;
@@ -1068,15 +1035,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-}
-
-.atlas-inspector-eyebrow {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.4rem;
 }
 
 .atlas-relation {

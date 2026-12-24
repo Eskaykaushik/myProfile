@@ -256,12 +256,11 @@ export function KnowledgeAtlas() {
         "data-domain": hub.id,
         tabindex: "0",
         role: "button",
-        "aria-label": `${hub.label} domain · ${hub.count} concepts · activate to collapse`,
+        "aria-label": `${hub.label} domain · activate to collapse or expand`,
       },
         svgEl("circle", { cx: hub.cx, cy: hub.cy, r: 34 }),
         svgEl("text", { x: hub.cx, y: hub.cy + 4, className: "atlas-hub-code", "text-anchor": "middle", text: hub.code }),
-        svgEl("text", { x: hub.cx, y: hub.cy + 54, className: "atlas-hub-label", "text-anchor": "middle", text: hub.label }),
-        svgEl("text", { x: hub.cx, y: hub.cy + 70, className: "atlas-hub-count", "text-anchor": "middle", text: `${hub.count} concepts` })
+        svgEl("text", { x: hub.cx, y: hub.cy + 54, className: "atlas-hub-label", "text-anchor": "middle", text: hub.label })
       );
       const toggle = () => {
         if (collapsed.has(hub.id)) collapsed.delete(hub.id);
@@ -355,14 +354,6 @@ export function KnowledgeAtlas() {
         "text-anchor": "middle",
         text: node.label,
       }));
-      if (node.kind === "concept") {
-        g.append(svgEl("text", {
-          x: node.x + node.w - 6,
-          y: node.y + 10,
-          className: "atlas-step",
-          "text-anchor": "end",
-        }));
-      }
       nodeLayer.append(g);
       nodeEls.set(id, g);
     }
@@ -450,7 +441,6 @@ export function KnowledgeAtlas() {
     const neighbors = focusId ? graph.adjacency.get(focusId) || [] : [];
     const related = new Set(neighbors.map((n) => n.id));
     const pathSteps = connectPath || (activePath && mode === "concepts" ? activePath.steps : []);
-    const pathIndex = new Map(pathSteps.map((id, i) => [id, i + 1]));
     const pathPairs = new Set(pathSteps.slice(0, -1).map((id, i) => `${id}->${pathSteps[i + 1]}`));
 
     for (const [id, group] of scene.pathGroups) {
@@ -468,7 +458,7 @@ export function KnowledgeAtlas() {
       const dimmed = !(domainOk && matchOk);
       const isSelected = id === selectedId || id === connectFrom;
       const isRelated = related.has(id);
-      const isPath = pathIndex.has(id);
+      const isPath = pathSteps.includes(id);
 
       g.classList.toggle("is-dimmed", dimmed && !isSelected);
       g.classList.toggle("is-match", Boolean(query) && matchOk && !dimmed);
@@ -476,16 +466,10 @@ export function KnowledgeAtlas() {
       g.classList.toggle("is-related", isRelated || (isPath && !selectedId));
       g.classList.toggle("is-path", isPath && !query && !activeDomain);
       g.classList.toggle("is-preview", Boolean(hoveredId) && !selectedId && isRelated);
-
-      const stepEl = g.querySelector(".atlas-step");
-      if (stepEl) stepEl.textContent = isPath && !query && !activeDomain ? String(pathIndex.get(id)) : "";
     }
 
     for (const hubEl of scene.hubEls) {
-      const isCollapsed = collapsed.has(hubEl.dataset.domain);
-      hubEl.classList.toggle("is-collapsed", isCollapsed);
-      const countEl = hubEl.querySelector(".atlas-hub-count");
-      if (countEl) countEl.textContent = isCollapsed ? "expand" : `${graph.hubs.find((h) => h.id === hubEl.dataset.domain)?.count || 0} concepts`;
+      hubEl.classList.toggle("is-collapsed", collapsed.has(hubEl.dataset.domain));
     }
     for (const sector of svg.querySelectorAll(".atlas-sectors path")) {
       setHidden(sector, collapsed.has(sector.dataset.domain));
@@ -508,13 +492,9 @@ export function KnowledgeAtlas() {
   const renderInspector = (node) => {
     inspector.replaceChildren();
     const relations = graph.adjacency.get(node.id) || [];
-    const domainLabel = domains.find((d) => d.id === node.domain)?.label;
 
     const head = el("div", { className: "atlas-inspector-head" },
-      el("div", {},
-        node.kind === "project" && el("p", { className: "atlas-inspector-eyebrow", text: "Project" }),
-        el("h3", { className: "atlas-inspector-title", text: node.label })
-      ),
+      el("h3", { className: "atlas-inspector-title", text: node.label }),
       el("button", {
         className: "atlas-inspector-close",
         type: "button",
@@ -525,14 +505,6 @@ export function KnowledgeAtlas() {
     );
     inspector.append(head);
 
-    if (node.kind === "concept") {
-      inspector.append(
-        el("div", { className: "atlas-inspector-meta" },
-          el("span", { text: domainLabel }),
-          el("span", { className: "atlas-badge", text: node.maturity })
-        )
-      );
-    }
     if (node.description) {
       inspector.append(el("p", { className: "atlas-inspector-desc", text: node.description }));
     }
@@ -550,7 +522,6 @@ export function KnowledgeAtlas() {
     if (relations.length) {
       inspector.append(
         el("div", { className: "atlas-inspector-list" },
-          el("p", { className: "atlas-inspector-eyebrow", text: "Relationships" }),
           ...relations.map((r) =>
             el("button", {
               className: "atlas-relation",
