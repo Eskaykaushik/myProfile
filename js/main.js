@@ -3,11 +3,13 @@ import { initShapeshifter } from "./lib/shapeshifter.js";
 import { GitHubActivity } from "./components/github-activity.js";
 import { ArchitectureLab } from "./components/architecture-lab.js";
 import { Lab } from "./components/lab.js";
+import { KnowledgeAtlas } from "./components/knowledge-atlas.js";
 
 const registry = {
   "github-activity": GitHubActivity,
   "architecture-lab": ArchitectureLab,
   "lab": Lab,
+  "knowledge-atlas": KnowledgeAtlas,
 };
 
 function initComponents(root = document) {
