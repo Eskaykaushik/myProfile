@@ -53,7 +53,7 @@ export function KnowledgeAtlas() {
   let connectFrom = null;
   let connectPath = null;
   let connectNote = "";
-  const collapsed = new Set();
+  const collapsed = new Set(domains.map((d) => d.id));
   let scale = 1;
   let tx = 0;
   let ty = 0;
